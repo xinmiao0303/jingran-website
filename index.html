@@ -6,115 +6,272 @@
 <title>境然信息</title>
 <meta name="description" content="境然信息，专注三维仿真与数字孪生的软件开发公司。">
 <style>
-:root{--bg:#f7f7f5;--fg:#16181d;--muted:#5d636e;--line:#e2e2de;--card:#ffffff;--accent:#1f5eff;--accent-soft:#e8eeff;}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0e1014;--fg:#eceef2;--muted:#9aa1ad;--line:#23262d;--card:#15181e;--accent:#6b93ff;--accent-soft:#1a2236;}}
-:root[data-theme="dark"]{--bg:#0e1014;--fg:#eceef2;--muted:#9aa1ad;--line:#23262d;--card:#15181e;--accent:#6b93ff;--accent-soft:#1a2236;}
+:root{--bg:#070a12;--bg2:#0c1120;--fg:#eef2fb;--muted:#9aa6bf;--dim:#5f6b85;--line:rgba(150,170,220,.14);--card:rgba(20,28,48,.55);--a1:#3d7bff;--a2:#22d3ee;--a3:#8b5cf6;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#070a12;--bg2:#0c1120;--fg:#eef2fb;--muted:#9aa6bf;}}
+:root[data-theme="dark"]{--bg:#070a12;--bg2:#0c1120;--fg:#eef2fb;--muted:#9aa6bf;}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
+.grad{background:linear-gradient(100deg,#fff 10%,#9cc0ff 45%,#5ee6ff 75%,#b69bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 30px;border-radius:999px;font-size:15px;transition:.25s}
+.btn-p{background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff;box-shadow:0 10px 30px -10px rgba(61,123,255,.7)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 14px 36px -10px rgba(34,211,238,.8)}
+.btn-g{border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.btn-g:hover{border-color:rgba(150,180,255,.45)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:.3s}
+.nav.solid{background:rgba(7,10,18,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.links{display:flex;gap:34px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--fg)}
+@media(max-width:760px){.links{display:none}}
+.reveal{opacity:1}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.js .reveal.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
 <header>
-<nav style="max-width:1120px;margin:0 auto;padding:20px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;">
-<a href="#top" style="display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:2px;">
-<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 18 L14 8 L20 18 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="14" cy="18" r="1.8" fill="currentColor"/></svg>
+<nav class="nav" id="nav"><div class="wrap">
+<a href="#top" style="display:flex;align-items:center;gap:12px;font-weight:600;font-size:19px;letter-spacing:3px;">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d7bff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M17 3 L30 10.5 V23.5 L17 31 L4 23.5 V10.5 Z" fill="none" stroke="url(#lg)" stroke-width="1.8"/><path d="M17 3 V17 M17 17 L30 10.5 M17 17 L4 10.5 M17 17 V31" stroke="url(#lg)" stroke-width="1.2" opacity=".6"/><circle cx="17" cy="17" r="2.6" fill="#22d3ee"/></svg>
 境然信息</a>
-<div style="display:flex;gap:22px;font-size:14px;color:var(--muted);flex-wrap:wrap;justify-content:flex-end;">
-<a href="#services">业务</a><a href="#industries">行业</a><a href="#about">关于</a><a href="#contact">联系</a>
-</div>
-</nav>
-<div id="top" style="max-width:1120px;margin:0 auto;padding:96px 16px 112px;">
-<p style="font-size:13px;letter-spacing:4px;color:var(--accent);margin-bottom:24px;">三维仿真 · 数字孪生</p>
-<h1 style="font-size:clamp(36px,7vw,72px);line-height:1.15;font-weight:600;letter-spacing:1px;max-width:860px;">让真实世界，<br>在数字中自然呈现。</h1>
-<p style="margin-top:28px;font-size:clamp(16px,2.2vw,19px);color:var(--muted);max-width:620px;">境然信息是一家专注三维仿真与数字孪生的软件开发公司。我们把设备、产线、园区与城市搬进可交互的三维空间，帮助客户看得清、算得准、管得好。</p>
-<div style="margin-top:40px;display:flex;gap:14px;flex-wrap:wrap;">
-<a href="#contact" style="background:var(--fg);color:var(--bg);padding:13px 28px;border-radius:999px;font-size:15px;">商务合作</a>
-<a href="#services" style="border:1px solid var(--line);padding:13px 28px;border-radius:999px;font-size:15px;">了解业务</a>
+<div class="links"><a href="#services">核心业务</a><a href="#solutions">解决方案</a><a href="#process">服务流程</a><a href="#about">关于我们</a><a href="#contact">联系我们</a></div>
+<a href="#contact" class="btn btn-g" style="padding:9px 20px;font-size:14px;">商务合作</a>
+</div></nav>
+<div id="top" style="position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse 80% 60% at 70% 30%,rgba(61,123,255,.22),transparent 60%),radial-gradient(ellipse 60% 50% at 10% 80%,rgba(139,92,246,.16),transparent 60%),#070a12;">
+<canvas id="hero3d" style="position:absolute;inset:0;width:100%;height:100%;opacity:.9;"></canvas>
+<div style="position:absolute;inset:0;background-image:linear-gradient(rgba(150,170,220,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(150,170,220,.05) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);pointer-events:none;"></div>
+<div class="wrap" style="position:relative;padding-top:120px;padding-bottom:100px;width:100%;">
+<div style="display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:#a9c4ff;background:rgba(61,123,255,.08);letter-spacing:2px;margin-bottom:30px;"><span style="width:7px;height:7px;border-radius:50%;background:#22d3ee;box-shadow:0 0 12px #22d3ee;"></span>三维仿真 · 数字孪生 · 虚拟实训</div>
+<h1 style="font-size:clamp(40px,7.4vw,86px);line-height:1.12;font-weight:700;letter-spacing:2px;max-width:900px;">以数字之境<br><span class="grad">映照真实之然</span></h1>
+<p style="margin-top:28px;font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:600px;">境然信息专注三维仿真与数字孪生软件研发，把设备、产线、园区与城市搬进可交互、可计算的三维世界，让每一次决策都有据可依。</p>
+<div style="margin-top:44px;display:flex;gap:16px;flex-wrap:wrap;"><a href="#contact" class="btn btn-p">预约方案演示 →</a><a href="#solutions" class="btn btn-g">查看解决方案</a></div>
+<div style="margin-top:80px;display:flex;align-items:center;gap:12px;color:var(--dim);font-size:12px;letter-spacing:3px;"><span style="width:40px;height:1px;background:var(--dim);"></span>SCROLL</div>
 </div>
 </div>
 </header>
 
 <style>
-.sec{max-width:1120px;margin:0 auto;padding:96px 16px;border-top:1px solid var(--line)}
-.eyebrow{font-size:13px;letter-spacing:4px;color:var(--muted);margin-bottom:14px}
-.sec h2{font-size:clamp(26px,4vw,38px);font-weight:600;margin-bottom:48px;letter-spacing:1px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px 28px}
-.card .no{font-size:13px;color:var(--accent);letter-spacing:2px}
-.card h3{font-size:20px;font-weight:600;margin:14px 0 10px}
-.card p{color:var(--muted);font-size:15px}
-</style>
-<section id="services" class="sec">
-<p class="eyebrow">核心业务</p>
-<h2>从模型到决策，一站式交付</h2>
-<div class="grid">
-<div class="card"><div class="no">01</div><h3>三维仿真</h3><p>基于物理规律的设备、工艺与场景仿真，支持 PC、Web 与 VR 多端运行，用于培训、验证与展示。</p></div>
-<div class="card"><div class="no">02</div><h3>数字孪生平台</h3><p>将实时数据与三维模型融合，构建与现实同步的孪生体，实现监测、预警与运维管理。</p></div>
-<div class="card"><div class="no">03</div><h3>虚拟仿真实训</h3><p>面向院校与企业的虚拟实训系统，让高成本、高风险的操作在虚拟环境中安全反复练习。</p></div>
-<div class="card"><div class="no">04</div><h3>可视化定制开发</h3><p>大屏可视化、三维展示与交互应用定制，从需求梳理、建模到上线运维全程负责。</p></div>
-</div>
-</section>
-
-<style>
-.ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:1px solid var(--line)}
-.ind div{padding:28px 4px;border-bottom:1px solid var(--line)}
-.ind h3{font-size:18px;font-weight:600;margin-bottom:6px}
-.ind p{color:var(--muted);font-size:14px}
-</style>
-<section id="industries" class="sec">
-<p class="eyebrow">服务行业</p>
-<h2>深入场景，理解业务</h2>
-<div class="ind">
-<div><h3>智能制造</h3><p>产线仿真、数控加工、设备孪生</p></div>
-<div><h3>职业教育</h3><p>虚拟仿真实训、教学资源建设</p></div>
-<div><h3>智慧园区</h3><p>园区孪生、能耗与安防可视化</p></div>
-<div><h3>智慧城市</h3><p>城市级三维底座、规划推演</p></div>
-</div>
-</section>
-
-<style>
-.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px;align-items:start}
-.about p{color:var(--muted);font-size:16px;margin-bottom:16px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.stat{background:var(--accent-soft);border-radius:16px;padding:28px 24px}
-.stat b{display:block;font-size:22px;font-weight:600;color:var(--fg)}
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:44px 12px;text-align:center;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:clamp(30px,4vw,44px);font-weight:700;line-height:1.1}
 .stat span{font-size:14px;color:var(--muted)}
+@media(max-width:760px){.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat{border-top:1px solid var(--line)}.stat:nth-child(-n+2){border-top:0}}
 </style>
-<section id="about" class="sec">
-<p class="eyebrow">关于我们</p>
-<h2>境由心造，然以技成</h2>
-<div class="about">
-<div>
-<p>境然信息由一支长期深耕三维引擎、计算机图形学与工业软件的团队创立。我们相信，好的仿真不只是好看，更要可信、可用、可持续。</p>
-<p>我们坚持以客户真实业务为起点，用扎实的工程能力，把复杂系统变成清晰、直观、可操作的数字世界。</p>
-</div>
-<div class="stats">
-<div class="stat"><b>多端</b><span>PC · Web · VR</span></div>
-<div class="stat"><b>全流程</b><span>建模 · 开发 · 运维</span></div>
-<div class="stat"><b>实时</b><span>数据驱动孪生</span></div>
-<div class="stat"><b>定制</b><span>贴合行业场景</span></div>
-</div>
-</div>
-</section>
+<section class="stats"><div class="wrap">
+<div class="stat reveal"><b class="grad">PC · Web · VR</b><span>多端一体交付</span></div>
+<div class="stat reveal"><b class="grad">毫秒级</b><span>实时数据驱动孪生</span></div>
+<div class="stat reveal"><b class="grad">1:1</b><span>高精度三维还原</span></div>
+<div class="stat reveal"><b class="grad">全周期</b><span>咨询 · 研发 · 运维</span></div>
+</div></section>
 
 <style>
-.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.contact .card h3{font-size:15px;color:var(--muted);font-weight:500;margin:0 0 8px}
-.contact .card p{font-size:18px;color:var(--fg);word-break:break-all}
-.foot{max-width:1120px;margin:0 auto;padding:32px 16px 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
+.sec{padding:120px 0}
+.head{max-width:720px;margin-bottom:60px}
+.eyebrow{font-size:13px;letter-spacing:4px;color:var(--a2);margin-bottom:16px}
+.head h2{font-size:clamp(28px,4.2vw,44px);font-weight:700;line-height:1.25;letter-spacing:1px}
+.head p{color:var(--muted);margin-top:16px;font-size:16px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.sc{position:relative;padding:38px 32px;border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden;transition:.35s}
+.sc::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 0% 0%,rgba(61,123,255,.25),transparent 55%);opacity:0;transition:.35s}
+.sc:hover{transform:translateY(-6px);border-color:rgba(120,160,255,.4)}
+.sc:hover::before{opacity:1}
+.sc>*{position:relative}
+.ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(61,123,255,.25),rgba(34,211,238,.12));border:1px solid rgba(120,160,255,.3);margin-bottom:26px}
+.sc h3{font-size:21px;font-weight:600;margin-bottom:12px}
+.sc p{color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{font-size:12px;color:#a9c4ff;padding:4px 12px;border-radius:999px;background:rgba(61,123,255,.1);border:1px solid rgba(61,123,255,.2)}
 </style>
-<section id="contact" class="sec">
-<p class="eyebrow">联系我们</p>
-<h2>期待与你一起构建数字世界</h2>
-<div class="contact">
-<div class="card"><h3>商务邮箱</h3><p><a href="mailto:fxm404014420@gmail.com">fxm404014420@gmail.com</a></p></div>
+<section id="services" class="sec"><div class="wrap">
+<div class="head reveal"><p class="eyebrow">CORE SERVICES · 核心业务</p><h2>从三维建模到智能决策<br>一站式交付</h2><p>我们以自研三维引擎能力为底座，覆盖仿真、孪生、实训与可视化四大方向。</p></div>
+<div class="svc">
+<div class="sc reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7fb0ff" stroke-width="1.6"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12M21 7l-9 5-9-5"/></svg></div><h3>三维仿真</h3><p>基于物理规律的设备、工艺与场景仿真，精确还原运动学、动力学与加工过程。</p><div class="tags"><span>物理仿真</span><span>工艺验证</span><span>碰撞检测</span></div></div>
+<div class="sc reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5ee6ff" stroke-width="1.6"><rect x="2" y="4" width="8" height="8" rx="1.5"/><rect x="14" y="12" width="8" height="8" rx="1.5"/><path d="M10 8h4a2 2 0 012 2v2M14 16h-4a2 2 0 01-2-2v-2"/></svg></div><h3>数字孪生平台</h3><p>融合 IoT 实时数据与三维模型，构建与物理世界同步运行的孪生体，实现监测、预警与预测性运维。</p><div class="tags"><span>IoT 接入</span><span>实时映射</span><span>预测维护</span></div></div>
+<div class="sc reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#b69bff" stroke-width="1.6"><path d="M3 8a2 2 0 012-2h14a2 2 0 012 2v7a2 2 0 01-2 2h-4l-3-3-3 3H5a2 2 0 01-2-2z"/><circle cx="8" cy="11.5" r="1.6"/><circle cx="16" cy="11.5" r="1.6"/></svg></div><h3>VR 虚拟实训</h3><p>面向院校与企业的沉浸式实训系统，高成本、高风险操作在虚拟环境中安全反复练习。</p><div class="tags"><span>VR 沉浸</span><span>考核评分</span><span>教学管理</span></div></div>
+<div class="sc reveal"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7fb0ff" stroke-width="1.6"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M6 13l3-4 3 2 4-5 2 3M8 21h8M12 17v4"/></svg></div><h3>可视化大屏</h3><p>数据大屏、三维展厅与交互应用定制开发，让复杂数据一目了然。</p><div class="tags"><span>WebGL</span><span>数据大屏</span><span>交互展示</span></div></div>
 </div>
-</section>
-<footer class="foot">
-<span>© 2026 境然信息</span>
-<span>三维仿真 · 数字孪生 · 虚拟实训</span>
-</footer>
+</div></section>
+
+<style>
+.sol{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center;padding:40px 0}
+.row+.row{border-top:1px solid var(--line)}
+.row.rev .vis{order:2}
+.vis{border-radius:22px;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,rgba(61,123,255,.18),transparent 65%),#0a0f1c;aspect-ratio:16/10;overflow:hidden;position:relative}
+.vis svg{width:100%;height:100%;display:block}
+.txt .no{font-size:14px;color:var(--a2);letter-spacing:3px}
+.txt h3{font-size:clamp(24px,3vw,32px);font-weight:700;margin:12px 0 16px}
+.txt p{color:var(--muted)}
+.txt ul{list-style:none;margin-top:22px;display:grid;gap:12px}
+.txt li{display:flex;gap:12px;font-size:15px}
+.txt li::before{content:"";flex:0 0 18px;height:18px;margin-top:4px;border-radius:50%;background:radial-gradient(circle,#22d3ee 30%,rgba(34,211,238,.15) 35%)}
+@media(max-width:860px){.row{grid-template-columns:1fr;gap:28px}.row.rev .vis{order:0}}
+.spin{transform-origin:center;animation:sp 26s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pulse{animation:pu 2.4s ease-in-out infinite}
+@keyframes pu{50%{opacity:.25}}
+.flow{stroke-dasharray:6 8;animation:fl 1.6s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-28}}
+</style>
+<section id="solutions" class="sec sol"><div class="wrap">
+<div class="head reveal"><p class="eyebrow">SOLUTIONS · 解决方案</p><h2>深入行业场景<br>让数字孪生真正落地</h2></div>
+
+<div class="row reveal">
+<div class="vis"><svg viewBox="0 0 640 400">
+<g stroke="rgba(120,160,255,.18)" fill="none">
+<path d="M80 300 L320 180 L560 300 L320 420 Z"/><path d="M140 300 L320 210 L500 300"/><path d="M200 300 L320 240 L440 300"/>
+</g>
+<g fill="none" stroke="#5b8cff" stroke-width="1.6">
+<path d="M220 250 l60 -30 l60 30 l-60 30 z" fill="rgba(61,123,255,.15)"/><path d="M220 250 v-60 l60 -30 v60 M280 160 l60 30 v60 M220 190 l60 30 l60 -30 M280 220 v60"/>
+<path d="M380 270 l40 -20 l40 20 l-40 20 z" fill="rgba(34,211,238,.15)" stroke="#22d3ee"/><path d="M380 270 v-40 l40 -20 v40 M420 210 l40 20 v40 M380 230 l40 20 l40 -20 M420 250 v40" stroke="#22d3ee"/>
+</g>
+<path class="flow" d="M340 230 C 370 220, 380 240, 400 240" stroke="#22d3ee" stroke-width="2" fill="none"/>
+<path class="flow" d="M150 290 C 190 270, 200 260, 220 250" stroke="#8b5cf6" stroke-width="2" fill="none"/>
+<g font-size="12" fill="#cfe0ff" font-family="sans-serif">
+<rect x="440" y="90" width="150" height="64" rx="10" fill="rgba(12,20,40,.9)" stroke="rgba(120,160,255,.35)"/><text x="456" y="114" fill="#9aa6bf">主轴转速</text><text x="456" y="140" font-size="20" fill="#5ee6ff">8,200 rpm</text>
+<rect x="60" y="80" width="150" height="64" rx="10" fill="rgba(12,20,40,.9)" stroke="rgba(120,160,255,.35)"/><text x="76" y="104" fill="#9aa6bf">设备稼动率</text><text x="76" y="130" font-size="20" fill="#7fb0ff">92.6 %</text>
+</g>
+<circle class="pulse" cx="280" cy="190" r="6" fill="#22d3ee"/><circle class="pulse" cx="420" cy="230" r="5" fill="#8b5cf6"/>
+</svg></div>
+<div class="txt"><div class="no">01 / 智能制造</div><h3>产线与设备数字孪生</h3><p>对数控机床、机器人与整条产线进行 1:1 三维建模，接入 PLC 与传感器数据，实时呈现运行状态。</p><ul><li>设备运行状态实时映射与告警</li><li>数控加工过程仿真与工艺验证</li><li>产能分析与排产方案推演</li></ul></div>
+</div>
+
+<div class="row rev reveal">
+<div class="vis"><svg viewBox="0 0 640 400">
+<g transform="translate(320 200)"><g class="spin">
+<ellipse rx="230" ry="80" fill="none" stroke="rgba(139,92,246,.35)" stroke-dasharray="4 8"/>
+<circle cx="230" cy="0" r="6" fill="#b69bff"/><circle cx="-230" cy="0" r="4" fill="#5ee6ff"/>
+</g></g>
+<g fill="none" stroke="#8b5cf6" stroke-width="1.6">
+<path d="M250 150 h140 a20 20 0 0 1 20 20 v70 a20 20 0 0 1 -20 20 h-40 l-30 26 l-30 -26 h-40 a20 20 0 0 1 -20 -20 v-70 a20 20 0 0 1 20 -20 z" fill="rgba(139,92,246,.12)"/>
+</g>
+<circle cx="290" cy="205" r="16" fill="none" stroke="#b69bff" stroke-width="1.6"/><circle cx="350" cy="205" r="16" fill="none" stroke="#b69bff" stroke-width="1.6"/>
+<g font-family="sans-serif" font-size="12">
+<rect x="70" y="270" width="160" height="62" rx="10" fill="rgba(12,20,40,.9)" stroke="rgba(139,92,246,.4)"/><text x="86" y="294" fill="#9aa6bf">实训考核得分</text><text x="86" y="320" font-size="20" fill="#b69bff">96 / 100</text>
+<rect x="420" y="70" width="160" height="62" rx="10" fill="rgba(12,20,40,.9)" stroke="rgba(139,92,246,.4)"/><text x="436" y="94" fill="#9aa6bf">在线学员</text><text x="436" y="120" font-size="20" fill="#5ee6ff">128 人</text>
+</g>
+</svg></div>
+<div class="txt"><div class="no">02 / 职业教育</div><h3>虚拟仿真实训系统</h3><p>覆盖 PC 与 VR 的沉浸式教学方案，把真实设备的操作流程完整搬进虚拟课堂。</p><ul><li>标准化操作流程引导与纠错</li><li>自动考核评分与学习数据分析</li><li>教学资源库与课程管理后台</li></ul></div>
+</div>
+
+<div class="row reveal">
+<div class="vis"><svg viewBox="0 0 640 400">
+<g fill="none" stroke="rgba(120,160,255,.16)"><path d="M40 330 L320 200 L600 330"/><path d="M40 330 L600 330"/></g>
+<g stroke="#5b8cff" stroke-width="1.4" fill="rgba(61,123,255,.12)">
+<path d="M120 300 v-80 l30 -14 v80 z"/><path d="M150 286 v-80 l30 14 v80 z" fill="rgba(61,123,255,.22)"/>
+<path d="M220 280 v-140 l36 -16 v140 z"/><path d="M256 264 v-140 l36 16 v140 z" fill="rgba(61,123,255,.22)"/>
+<path d="M330 270 v-110 l34 -15 v110 z" stroke="#22d3ee" fill="rgba(34,211,238,.12)"/><path d="M364 255 v-110 l34 15 v110 z" stroke="#22d3ee" fill="rgba(34,211,238,.22)"/>
+<path d="M440 290 v-70 l30 -14 v70 z"/><path d="M470 276 v-70 l30 14 v70 z" fill="rgba(61,123,255,.22)"/>
+</g>
+<g stroke="#22d3ee" stroke-width="1.4" fill="none" opacity=".8"><path class="flow" d="M165 210 Q 240 90 364 145"/><path class="flow" d="M364 145 Q 430 150 470 206"/></g>
+<circle class="pulse" cx="364" cy="145" r="7" fill="#22d3ee"/>
+<g font-family="sans-serif" font-size="12"><rect x="430" y="70" width="170" height="62" rx="10" fill="rgba(12,20,40,.9)" stroke="rgba(34,211,238,.4)"/><text x="446" y="94" fill="#9aa6bf">园区实时能耗</text><text x="446" y="120" font-size="20" fill="#5ee6ff">3,412 kWh</text></g>
+</svg></div>
+<div class="txt"><div class="no">03 / 智慧园区与城市</div><h3>园区级三维可视化底座</h3><p>以 GIS 与 BIM 数据为基础，构建园区乃至城市级三维场景，统一承载能耗、安防与运营数据。</p><ul><li>能耗、安防、设备一张图管理</li><li>事件告警联动定位与处置</li><li>规划方案三维推演对比</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
+.steps::before{content:"";position:absolute;top:27px;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(61,123,255,.6),rgba(34,211,238,.6),transparent)}
+.st{position:relative;text-align:center;padding:0 8px}
+.st .dot{width:56px;height:56px;margin:0 auto 24px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--bg);border:1px solid rgba(120,160,255,.45);box-shadow:0 0 0 6px var(--bg),0 0 26px rgba(61,123,255,.35);color:#9cc0ff}
+.st h3{font-size:19px;font-weight:600;margin-bottom:8px}
+.st p{color:var(--muted);font-size:14px}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr;row-gap:44px}.steps::before{display:none}}
+</style>
+<section id="process" class="sec"><div class="wrap">
+<div class="head reveal" style="text-align:center;margin-left:auto;margin-right:auto;"><p class="eyebrow">PROCESS · 服务流程</p><h2>清晰可控的交付路径</h2></div>
+<div class="steps">
+<div class="st reveal"><div class="dot">01</div><h3>需求调研</h3><p>深入现场，梳理业务目标与数据现状</p></div>
+<div class="st reveal"><div class="dot">02</div><h3>方案设计</h3><p>确定技术架构、建模精度与交互方式</p></div>
+<div class="st reveal"><div class="dot">03</div><h3>研发实施</h3><p>三维建模、程序开发、数据接入联调</p></div>
+<div class="st reveal"><div class="dot">04</div><h3>交付运维</h3><p>部署上线、培训交接与持续迭代</p></div>
+</div>
+</div></section>
+
+<style>
+.tech{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:70px 0}
+.tech p{text-align:center;color:var(--dim);font-size:13px;letter-spacing:4px;margin-bottom:30px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.chips span{padding:12px 24px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:15px;background:rgba(255,255,255,.02);transition:.25s}
+.chips span:hover{color:var(--fg);border-color:rgba(120,160,255,.45)}
+</style>
+<section class="tech"><div class="wrap">
+<p class="reveal">技术栈 · TECHNOLOGY</p>
+<div class="chips reveal"><span>Unity 3D</span><span>Unreal Engine</span><span>WebGL / Three.js</span><span>Cesium GIS</span><span>BIM</span><span>OpenXR / VR</span><span>IoT · MQTT</span><span>OPC UA</span></div>
+</div></section>
+
+<style>
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.ab p{color:var(--muted);font-size:16px;margin-bottom:18px}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.val{padding:28px 24px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.val b{display:block;font-size:20px;margin-bottom:6px}
+.val span{color:var(--muted);font-size:14px}
+@media(max-width:860px){.ab{grid-template-columns:1fr;gap:40px}}
+</style>
+<section id="about" class="sec"><div class="wrap ab">
+<div class="reveal"><p class="eyebrow">ABOUT · 关于我们</p><h2 style="font-size:clamp(28px,4.2vw,44px);font-weight:700;line-height:1.25;margin-bottom:26px;">境由心造<br><span class="grad">然以技成</span></h2>
+<p>境然信息由一支长期深耕三维引擎、计算机图形学与工业软件的团队创立。我们相信，好的仿真不只是好看，更要可信、可用、可持续。</p>
+<p>我们始终以客户的真实业务为起点，用扎实的工程能力，把复杂系统变成清晰、直观、可操作的数字世界。</p></div>
+<div class="vals">
+<div class="val reveal"><b>真实可信</b><span>数据与物理规律驱动</span></div>
+<div class="val reveal"><b>工程严谨</b><span>从建模到部署全程把控</span></div>
+<div class="val reveal"><b>贴合场景</b><span>理解行业，懂业务</span></div>
+<div class="val reveal"><b>长期陪伴</b><span>持续迭代与运维支持</span></div>
+</div>
+</div></section>
+
+<style>
+.cta{position:relative;overflow:hidden;border-radius:28px;padding:80px 40px;text-align:center;border:1px solid rgba(120,160,255,.3);background:radial-gradient(ellipse at 20% 0%,rgba(61,123,255,.35),transparent 60%),radial-gradient(ellipse at 90% 100%,rgba(139,92,246,.3),transparent 60%),#0b1122}
+.cta h2{font-size:clamp(26px,4vw,40px);font-weight:700;margin-bottom:14px}
+.cta p{color:var(--muted);margin-bottom:34px}
+.mail{display:inline-flex;align-items:center;gap:12px;font-size:clamp(16px,2.4vw,22px);padding:16px 30px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);word-break:break-all}
+.mail:hover{border-color:rgba(34,211,238,.6)}
+footer{border-top:1px solid var(--line);margin-top:120px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-top:36px;padding-bottom:48px;font-size:13px;color:var(--dim)}
+</style>
+<section id="contact" style="padding-top:40px;"><div class="wrap">
+<div class="cta reveal">
+<h2>开启你的数字孪生项目</h2>
+<p>告诉我们你的场景，我们为你定制三维仿真与数字孪生方案。</p>
+<a class="mail" href="mailto:fxm404014420@gmail.com"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5ee6ff" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>fxm404014420@gmail.com</a>
+</div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 境然信息 · 版权所有</span><span>三维仿真 · 数字孪生 · 虚拟实训 · 可视化</span></div></footer>
+
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var nav=document.getElementById('nav');
+function onS(){nav.classList.toggle('solid',window.scrollY>30)}onS();window.addEventListener('scroll',onS,{passive:true});
+var els=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(el){io.observe(el)})}else{els.forEach(function(el){el.classList.add('in')})}
+var c=document.getElementById('hero3d');if(!c||!c.getContext)return;var x=c.getContext('2d');var W,H,dpr;
+function rs(){dpr=Math.min(window.devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}rs();window.addEventListener('resize',rs);
+var N=34,mx=0,my=0;window.addEventListener('mousemove',function(e){mx=(e.clientX/W-.5);my=(e.clientY/H-.5)});
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var t=0;
+function frame(){
+x.clearRect(0,0,W,H);
+var cx=W*(W>860?0.68:0.5),cy=H*0.62,sc=Math.min(W,H)*0.042;
+var rot=t*0.15+mx*0.6,tilt=1.05+my*0.15;var cr=Math.cos(rot),sr=Math.sin(rot),ct=Math.cos(tilt),st=Math.sin(tilt);
+function P(i,j){var u=(i-N/2),v=(j-N/2);var d=Math.sqrt(u*u+v*v);var h=Math.sin(d*0.45-t*1.6)*1.4*Math.exp(-d*0.06)+Math.sin(u*0.3+t)*0.35;var X=u*cr-v*sr,Z=u*sr+v*cr;var Y=-h;var y2=Y*ct-Z*st,z2=Y*st+Z*ct;var f=420/(420+z2*sc*0.9);return [cx+X*sc*f,cy+y2*sc*f,z2,h]}
+var pts=[];for(var i=0;i<=N;i++){pts[i]=[];for(var j=0;j<=N;j++)pts[i][j]=P(i,j)}
+x.lineWidth=1;
+for(var i=0;i<=N;i++){for(var j=0;j<=N;j++){var p=pts[i][j];var a=Math.max(0,0.5-Math.abs(p[2])*0.012)+0.05;
+if(i<N){var q=pts[i+1][j];x.strokeStyle='rgba(90,140,255,'+a*0.55+')';x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()}
+if(j<N){var q2=pts[i][j+1];x.strokeStyle='rgba(60,210,240,'+a*0.4+')';x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q2[0],q2[1]);x.stroke()}
+if(p[3]>0.9){x.fillStyle='rgba(94,230,255,'+Math.min(1,(p[3]-0.9))+')';x.beginPath();x.arc(p[0],p[1],1.8,0,6.283);x.fill()}}}
+t+=0.012;if(!reduce)requestAnimationFrame(frame)}
+frame();
+})();
+</script>
 </body>
 </html>
