@@ -4,7 +4,9 @@ import { OrbitControls } from './vendor/OrbitControls.js';
 const $ = (i) => document.getElementById(i);
 const canvas = $('armc');
 if (canvas) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
+  catch (e) { window.__armErr && window.__armErr('当前浏览器未开启 WebGL，无法显示三维机械臂'); throw e; }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;

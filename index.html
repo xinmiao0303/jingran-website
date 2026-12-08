@@ -448,6 +448,7 @@ parkFrame();
 })();
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
-<script type="module" src="./arm.js"></script>
+<script>window.__armErr=function(m){var h=document.querySelector('#armc')&&document.querySelector('#armc').parentNode.querySelector('.hint');if(h){h.textContent=m;h.style.color='#f87171'}};window.addEventListener('error',function(e){if(e.filename&&/arm\.js|vendor/.test(e.filename))window.__armErr('三维加载出错：'+e.message)})</script>
+<script type="module">import('./arm.js').catch(function(e){window.__armErr('三维加载出错：'+(e&&e.message||e))})</script>
 </body>
 </html>
